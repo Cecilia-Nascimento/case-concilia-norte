@@ -3,7 +3,7 @@ import argparse
 from datetime import datetime
 
 from pipeline.carga import carregar_dimensoes, carregar_vendas, preparar_destino
-from pipeline.controle import validar_lote
+from pipeline.controle import criar_lote, validar_lote
 from pipeline.descoberta import descobrir_empresas
 from pipeline.extracao import extrair_cadastros, extrair_vendas
 from pipeline.qualidade import checar_empresa
@@ -26,7 +26,7 @@ def executar(lote, referencia):
 if __name__ == "__main__":
     agora = datetime.now()
     parser = argparse.ArgumentParser()
-    parser.add_argument("--lote", default=agora.strftime("%Y%m%dT%H%M%S"))
+    parser.add_argument("--lote", default=criar_lote(agora))
     parser.add_argument("--referencia", type=datetime.fromisoformat, default=agora)
     argumentos = parser.parse_args()
     executar(argumentos.lote, argumentos.referencia)

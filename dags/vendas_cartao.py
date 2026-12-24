@@ -6,7 +6,7 @@ from airflow.sdk import Param, dag, get_current_context, task, task_group
 from airflow.sdk.exceptions import AirflowFailException
 from psycopg.errors import InsufficientPrivilege
 
-from pipeline import carga, descoberta, extracao, qualidade
+from pipeline import carga, controle, descoberta, extracao, qualidade
 
 FUSO_ORIGEM = ZoneInfo("America/Sao_Paulo")
 
@@ -38,7 +38,7 @@ def vendas_cartao():
     @task
     def definir_lote():
         # run_after não muda em retry nem em reexecução: o lote continua o mesmo.
-        return get_current_context()["dag_run"].run_after.strftime("%Y%m%dT%H%M%S")
+        return controle.criar_lote(get_current_context()["dag_run"].run_after)
 
     @task
     def preparar_destino():

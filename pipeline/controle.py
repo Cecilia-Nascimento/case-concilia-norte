@@ -1,10 +1,15 @@
 import re
-from datetime import timedelta
+from datetime import timedelta, timezone
 
 from pipeline.conexoes import conectar_destino
 
 # Relê um dia para trás, para pegar alterações confirmadas com atraso na origem.
 MARGEM = timedelta(days=1)
+
+
+def criar_lote(momento):
+    """Sempre em UTC: horas de fusos diferentes quebrariam a ordem entre os lotes."""
+    return momento.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%S")
 
 
 def validar_lote(lote):

@@ -1,8 +1,8 @@
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from pipeline.controle import calcular_inicio, validar_lote
+from pipeline.controle import calcular_inicio, criar_lote, validar_lote
 
 
 def test_primeira_carga_le_tudo():
@@ -21,3 +21,9 @@ def test_lote_valido():
 def test_lote_invalido(lote):
     with pytest.raises(ValueError):
         validar_lote(lote)
+
+
+def test_lote_usa_utc_em_qualquer_fuso():
+    brasilia = timezone(timedelta(hours=-3))
+    assert criar_lote(datetime(2026, 12, 24, 16, 40, tzinfo=brasilia)) == "20261224T194000"
+    assert criar_lote(datetime(2026, 12, 24, 19, 40, tzinfo=timezone.utc)) == "20261224T194000"
