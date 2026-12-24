@@ -1,0 +1,8 @@
+﻿ empresa_id |    nome_fantasia    | liquido_inicial | liquido_incremental | diferenca | diferenca_pct | diferenca_vendas 
+------------+---------------------+-----------------+---------------------+-----------+---------------+------------------
+        101 | Supermercado Alfa   |      1319695.69 |          1311981.30 |  -7714.39 |         -0.58 |              -52
+        102 | Farmácia Beta       |       302942.71 |           301524.95 |  -1417.76 |         -0.47 |              -20
+        103 | Rede Gama de Postos |       936925.60 |           931809.74 |  -5115.86 |         -0.55 |              -33
+        104 | Atacarejo Delta     |      2974545.16 |          2946992.73 | -27552.43 |         -0.93 |              -45
+(4 rows)
+

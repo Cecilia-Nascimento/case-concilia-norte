@@ -1,0 +1,131 @@
+﻿ data_prevista_pagamento | empresa_id |    nome_fantasia    | vendas | valor_previsto 
+-------------------------+------------+---------------------+--------+----------------
+ 2026-10-01              |        101 | Supermercado Alfa   |    299 |       43286.31
+ 2026-10-01              |        102 | Farmácia Beta       |    131 |       10035.26
+ 2026-10-01              |        103 | Rede Gama de Postos |    145 |       25855.44
+ 2026-10-01              |        104 | Atacarejo Delta     |    187 |       91583.80
+ 2026-10-02              |        101 | Supermercado Alfa   |    285 |       41340.62
+ 2026-10-02              |        102 | Farmácia Beta       |    138 |       10991.31
+ 2026-10-02              |        103 | Rede Gama de Postos |    158 |       31309.98
+ 2026-10-02              |        104 | Atacarejo Delta     |    180 |       96017.66
+ 2026-10-02              |        105 | Padaria Épsilon     |     54 |        2251.33
+ 2026-10-03              |        101 | Supermercado Alfa   |    301 |       44530.43
+ 2026-10-03              |        102 | Farmácia Beta       |    138 |       10501.30
+ 2026-10-03              |        103 | Rede Gama de Postos |    156 |       30175.88
+ 2026-10-03              |        104 | Atacarejo Delta     |    171 |       88005.52
+ 2026-10-03              |        105 | Padaria Épsilon     |     61 |        2208.31
+ 2026-10-04              |        101 | Supermercado Alfa   |    197 |       31483.74
+ 2026-10-04              |        102 | Farmácia Beta       |     90 |        6447.66
+ 2026-10-04              |        103 | Rede Gama de Postos |    111 |       21814.49
+ 2026-10-04              |        104 | Atacarejo Delta     |    116 |       56024.17
+ 2026-10-05              |        101 | Supermercado Alfa   |    215 |       31973.71
+ 2026-10-05              |        102 | Farmácia Beta       |     93 |        7119.29
+ 2026-10-05              |        103 | Rede Gama de Postos |     91 |       15736.22
+ 2026-10-05              |        104 | Atacarejo Delta     |    139 |       61946.29
+ 2026-10-06              |        101 | Supermercado Alfa   |    212 |       32593.44
+ 2026-10-06              |        102 | Farmácia Beta       |     78 |        5673.14
+ 2026-10-06              |        103 | Rede Gama de Postos |    108 |       21842.22
+ 2026-10-06              |        104 | Atacarejo Delta     |    134 |       66318.14
+ 2026-10-07              |        101 | Supermercado Alfa   |    158 |       22076.76
+ 2026-10-07              |        102 | Farmácia Beta       |     63 |        4649.73
+ 2026-10-07              |        103 | Rede Gama de Postos |     76 |       13583.85
+ 2026-10-07              |        104 | Atacarejo Delta     |    108 |       52397.67
+ 2026-10-08              |        101 | Supermercado Alfa   |    147 |       21643.53
+ 2026-10-08              |        102 | Farmácia Beta       |     56 |        3844.27
+ 2026-10-08              |        103 | Rede Gama de Postos |     95 |       15554.31
+ 2026-10-08              |        104 | Atacarejo Delta     |    104 |       55321.03
+ 2026-10-09              |        101 | Supermercado Alfa   |    147 |       21535.97
+ 2026-10-09              |        102 | Farmácia Beta       |     67 |        5206.23
+ 2026-10-09              |        103 | Rede Gama de Postos |     81 |       14824.67
+ 2026-10-09              |        104 | Atacarejo Delta     |    101 |       49653.69
+ 2026-10-10              |        101 | Supermercado Alfa   |    158 |       20550.31
+ 2026-10-10              |        102 | Farmácia Beta       |     54 |        4695.55
+ 2026-10-10              |        103 | Rede Gama de Postos |     73 |       12753.24
+ 2026-10-10              |        104 | Atacarejo Delta     |     98 |       49278.09
+ 2026-10-11              |        101 | Supermercado Alfa   |    194 |       28846.28
+ 2026-10-11              |        102 | Farmácia Beta       |     72 |        5860.70
+ 2026-10-11              |        103 | Rede Gama de Postos |    109 |       22044.39
+ 2026-10-11              |        104 | Atacarejo Delta     |    149 |       81386.98
+ 2026-10-12              |        101 | Supermercado Alfa   |    213 |       32873.80
+ 2026-10-12              |        102 | Farmácia Beta       |     77 |        5732.94
+ 2026-10-12              |        103 | Rede Gama de Postos |    122 |       23716.90
+ 2026-10-12              |        104 | Atacarejo Delta     |    145 |       75130.75
+ 2026-10-13              |        101 | Supermercado Alfa   |    207 |       35207.94
+ 2026-10-13              |        102 | Farmácia Beta       |     76 |        6277.42
+ 2026-10-13              |        103 | Rede Gama de Postos |    101 |       20784.48
+ 2026-10-13              |        104 | Atacarejo Delta     |    150 |       79436.18
+ 2026-10-14              |        101 | Supermercado Alfa   |    172 |       24387.99
+ 2026-10-14              |        102 | Farmácia Beta       |     67 |        4749.94
+ 2026-10-14              |        103 | Rede Gama de Postos |     83 |       13873.26
+ 2026-10-14              |        104 | Atacarejo Delta     |     99 |       52809.74
+ 2026-10-15              |        101 | Supermercado Alfa   |    177 |       23962.34
+ 2026-10-15              |        102 | Farmácia Beta       |     66 |        5080.03
+ 2026-10-15              |        103 | Rede Gama de Postos |     73 |       11733.55
+ 2026-10-15              |        104 | Atacarejo Delta     |    118 |       58249.42
+ 2026-10-16              |        101 | Supermercado Alfa   |    163 |       23175.12
+ 2026-10-16              |        102 | Farmácia Beta       |     59 |        4189.22
+ 2026-10-16              |        103 | Rede Gama de Postos |     82 |       15640.85
+ 2026-10-16              |        104 | Atacarejo Delta     |     99 |       43772.40
+ 2026-10-17              |        101 | Supermercado Alfa   |    160 |       23246.80
+ 2026-10-17              |        102 | Farmácia Beta       |     77 |        5769.83
+ 2026-10-17              |        103 | Rede Gama de Postos |     68 |       13754.22
+ 2026-10-17              |        104 | Atacarejo Delta     |    111 |       51108.52
+ 2026-10-18              |        101 | Supermercado Alfa   |    230 |       36424.02
+ 2026-10-18              |        102 | Farmácia Beta       |     82 |        6572.69
+ 2026-10-18              |        103 | Rede Gama de Postos |    115 |       22990.16
+ 2026-10-18              |        104 | Atacarejo Delta     |    134 |       64511.69
+ 2026-10-19              |        101 | Supermercado Alfa   |    210 |       30940.99
+ 2026-10-19              |        102 | Farmácia Beta       |     78 |        5212.73
+ 2026-10-19              |        103 | Rede Gama de Postos |    116 |       21606.57
+ 2026-10-19              |        104 | Atacarejo Delta     |    134 |       63323.81
+ 2026-10-20              |        101 | Supermercado Alfa   |    189 |       28768.14
+ 2026-10-20              |        102 | Farmácia Beta       |     85 |        6391.77
+ 2026-10-20              |        103 | Rede Gama de Postos |     90 |       17041.50
+ 2026-10-20              |        104 | Atacarejo Delta     |    146 |       70690.45
+ 2026-10-21              |        101 | Supermercado Alfa   |    198 |       28566.32
+ 2026-10-21              |        102 | Farmácia Beta       |     65 |        4454.07
+ 2026-10-21              |        103 | Rede Gama de Postos |     84 |       16522.91
+ 2026-10-21              |        104 | Atacarejo Delta     |     95 |       42803.27
+ 2026-10-22              |        101 | Supermercado Alfa   |    155 |       23216.09
+ 2026-10-22              |        102 | Farmácia Beta       |     82 |        6870.82
+ 2026-10-22              |        103 | Rede Gama de Postos |     83 |       14878.88
+ 2026-10-22              |        104 | Atacarejo Delta     |    113 |       66570.52
+ 2026-10-23              |        101 | Supermercado Alfa   |    170 |       25339.85
+ 2026-10-23              |        102 | Farmácia Beta       |     68 |        6378.55
+ 2026-10-23              |        103 | Rede Gama de Postos |     72 |       13851.86
+ 2026-10-23              |        104 | Atacarejo Delta     |     98 |       44982.39
+ 2026-10-24              |        101 | Supermercado Alfa   |    144 |       22394.41
+ 2026-10-24              |        102 | Farmácia Beta       |     60 |        4766.97
+ 2026-10-24              |        103 | Rede Gama de Postos |     82 |       16078.30
+ 2026-10-24              |        104 | Atacarejo Delta     |    102 |       48151.92
+ 2026-10-25              |        101 | Supermercado Alfa   |    191 |       27217.97
+ 2026-10-25              |        102 | Farmácia Beta       |     80 |        6059.63
+ 2026-10-25              |        103 | Rede Gama de Postos |     94 |       16649.22
+ 2026-10-25              |        104 | Atacarejo Delta     |    129 |       63646.54
+ 2026-10-26              |        101 | Supermercado Alfa   |    208 |       30333.94
+ 2026-10-26              |        102 | Farmácia Beta       |     89 |        7191.24
+ 2026-10-26              |        103 | Rede Gama de Postos |    118 |       23515.63
+ 2026-10-26              |        104 | Atacarejo Delta     |    131 |       64710.46
+ 2026-10-27              |        101 | Supermercado Alfa   |    193 |       26443.42
+ 2026-10-27              |        102 | Farmácia Beta       |     76 |        5789.72
+ 2026-10-27              |        103 | Rede Gama de Postos |     98 |       18780.01
+ 2026-10-27              |        104 | Atacarejo Delta     |    161 |       76219.13
+ 2026-10-28              |        101 | Supermercado Alfa   |    154 |       23164.89
+ 2026-10-28              |        102 | Farmácia Beta       |     59 |        5806.64
+ 2026-10-28              |        103 | Rede Gama de Postos |     71 |       14130.02
+ 2026-10-28              |        104 | Atacarejo Delta     |     88 |       38385.39
+ 2026-10-29              |        101 | Supermercado Alfa   |    172 |       25654.72
+ 2026-10-29              |        102 | Farmácia Beta       |     54 |        3616.90
+ 2026-10-29              |        103 | Rede Gama de Postos |     95 |       18352.34
+ 2026-10-29              |        104 | Atacarejo Delta     |    101 |       57252.07
+ 2026-10-30              |        101 | Supermercado Alfa   |    137 |       17899.11
+ 2026-10-30              |        102 | Farmácia Beta       |     64 |        5085.78
+ 2026-10-30              |        103 | Rede Gama de Postos |     88 |       16191.42
+ 2026-10-30              |        104 | Atacarejo Delta     |     97 |       46868.66
+ 2026-10-31              |        101 | Supermercado Alfa   |    177 |       26099.34
+ 2026-10-31              |        102 | Farmácia Beta       |     72 |        5235.98
+ 2026-10-31              |        103 | Rede Gama de Postos |     87 |       15046.13
+ 2026-10-31              |        104 | Atacarejo Delta     |    109 |       60277.23
+ 2026-10-31              |        105 | Padaria Épsilon     |     94 |        4194.35
+(127 rows)
+

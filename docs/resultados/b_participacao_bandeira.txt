@@ -1,0 +1,24 @@
+﻿ empresa_id |    nome_fantasia    |     bandeira     | valor_bruto | participacao_pct 
+------------+---------------------+------------------+-------------+------------------
+        101 | Supermercado Alfa   | Visa             |   543438.83 |            40.45
+        101 | Supermercado Alfa   | Mastercard       |   505778.84 |            37.65
+        101 | Supermercado Alfa   | Elo              |   215106.09 |            16.01
+        101 | Supermercado Alfa   | Hipercard        |    44465.27 |             3.31
+        101 | Supermercado Alfa   | American Express |    34683.38 |             2.58
+        102 | Farmácia Beta       | Visa             |   129537.41 |            42.11
+        102 | Farmácia Beta       | Mastercard       |   120503.80 |            39.17
+        102 | Farmácia Beta       | Elo              |    38575.48 |            12.54
+        102 | Farmácia Beta       | Hipercard        |    11110.68 |             3.61
+        102 | Farmácia Beta       | American Express |     7908.49 |             2.57
+        103 | Rede Gama de Postos | Visa             |   392884.37 |            41.34
+        103 | Rede Gama de Postos | Mastercard       |   373259.64 |            39.27
+        103 | Rede Gama de Postos | Elo              |   125244.75 |            13.18
+        103 | Rede Gama de Postos | Hipercard        |    33467.98 |             3.52
+        103 | Rede Gama de Postos | American Express |    25608.65 |             2.69
+        104 | Atacarejo Delta     | Visa             |  1226060.27 |            40.65
+        104 | Atacarejo Delta     | Mastercard       |  1176569.39 |            39.01
+        104 | Atacarejo Delta     | Elo              |   449642.72 |            14.91
+        104 | Atacarejo Delta     | Hipercard        |    90596.40 |             3.00
+        104 | Atacarejo Delta     | American Express |    72957.79 |             2.42
+(20 rows)
+
