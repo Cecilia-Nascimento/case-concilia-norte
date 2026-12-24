@@ -16,5 +16,22 @@ services:
       interval: 5s
       retries: 10
 
+  destino:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: analitico
+      POSTGRES_USER: pipeline
+      POSTGRES_PASSWORD: ${DESTINO_PASSWORD}
+    ports:
+      - "5434:5432"
+    volumes:
+      - ./sql:/sql:ro
+      - destino_dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pipeline -d analitico"]
+      interval: 5s
+      retries: 10
+
 volumes:
   origem_dados:
+  destino_dados:
