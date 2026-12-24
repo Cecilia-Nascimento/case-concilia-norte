@@ -89,3 +89,29 @@ CREATE TABLE IF NOT EXISTS controle.carga (
   carregado_em        timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (lote, empresa_id)
 );
+
+-- Totais por empresa e dia, na origem e no destino, a cada lote.
+CREATE TABLE IF NOT EXISTS controle.reconciliacao (
+  lote                varchar(15)   NOT NULL,
+  empresa_id          integer       NOT NULL,
+  dia                 date          NOT NULL,
+  qtd_origem          integer       NOT NULL,
+  qtd_destino         integer       NOT NULL,
+  bruto_origem        numeric(16,2) NOT NULL,
+  bruto_destino       numeric(16,2) NOT NULL,
+  qtd_valida_origem   integer       NOT NULL,
+  qtd_valida_destino  integer       NOT NULL,
+  confere             boolean       NOT NULL,
+  PRIMARY KEY (lote, empresa_id, dia)
+);
+
+-- Resumo das checagens: OK, AVISO (registra e segue) ou ERRO (a tarefa falha).
+CREATE TABLE IF NOT EXISTS controle.checagem (
+  lote         varchar(15) NOT NULL,
+  empresa_id   integer     NOT NULL,
+  checagem     text        NOT NULL,
+  situacao     text        NOT NULL CHECK (situacao IN ('OK', 'AVISO', 'ERRO')),
+  detalhe      text        NOT NULL,
+  executada_em timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (lote, empresa_id, checagem)
+);
