@@ -1,0 +1,43 @@
+﻿Lote 20261224T190805
+
+Linhas por empresa
+ empresa_id | linhas_lidas | linhas_gravadas 
+------------+--------------+-----------------
+        101 |         9000 |            9000
+        102 |         4008 |            4000
+        103 |         5000 |            5000
+        104 |         6000 |            6000
+        106 |            0 |               0
+
+Checagens de qualidade
+ empresa_id |       checagem        | situacao |                           detalhe                            
+------------+-----------------------+----------+--------------------------------------------------------------
+        101 | bandeira_sem_cadastro | OK       | 0 venda(s) com bandeira fora do cadastro
+        101 | datas_inferidas       | AVISO    | 18 venda(s) com data corrigida
+        101 | frescor               | OK       | último dado de 2026-09-30 23:59:59, limite de 1 day, 0:00:00
+        101 | reconciliacao         | OK       | 30 dia(s) conferem
+        102 | bandeira_sem_cadastro | OK       | 0 venda(s) com bandeira fora do cadastro
+        102 | datas_inferidas       | OK       | 0 venda(s) com data corrigida
+        102 | frescor               | OK       | último dado de 2026-09-30 23:59:59, limite de 1 day, 0:00:00
+        102 | reconciliacao         | OK       | 30 dia(s) conferem
+        103 | bandeira_sem_cadastro | OK       | 0 venda(s) com bandeira fora do cadastro
+        103 | datas_inferidas       | AVISO    | 6 venda(s) com data corrigida
+        103 | frescor               | OK       | último dado de 2026-09-30 23:52:32, limite de 1 day, 0:00:00
+        103 | reconciliacao         | OK       | 30 dia(s) conferem
+        104 | bandeira_sem_cadastro | OK       | 0 venda(s) com bandeira fora do cadastro
+        104 | datas_inferidas       | AVISO    | 7 venda(s) com data corrigida
+        104 | frescor               | OK       | último dado de 2026-09-30 22:47:02, limite de 1 day, 0:00:00
+        104 | reconciliacao         | OK       | 30 dia(s) conferem
+        106 | bandeira_sem_cadastro | OK       | 0 venda(s) com bandeira fora do cadastro
+        106 | datas_inferidas       | OK       | 0 venda(s) com data corrigida
+        106 | frescor               | AVISO    | empresa sem nenhuma venda
+        106 | reconciliacao         | OK       | 0 dia(s) conferem
+
+Reconciliacao origem x destino, soma de todos os dias
+ empresa_id | dias | dias_ok | qtd_origem | qtd_destino | bruto_origem | bruto_destino 
+------------+------+---------+------------+-------------+--------------+---------------
+        101 |   30 |      30 |       9000 |        9000 |   1361952.09 |    1361952.09
+        102 |   30 |      30 |       4000 |        4000 |    311621.15 |     311621.15
+        103 |   30 |      30 |       5000 |        5000 |    965243.11 |     965243.11
+        104 |   30 |      30 |       6000 |        6000 |   3072801.17 |    3072801.17
+
