@@ -1,5 +1,4 @@
 import os
-import sys
 from pathlib import Path
 
 import pyarrow as pa
@@ -7,7 +6,7 @@ import pyarrow.parquet as pq
 from psycopg import sql
 
 from pipeline.conexoes import conectar_origem
-from pipeline.descoberta import descobrir_empresas
+from pipeline.controle import buscar_inicio
 
 # Tipos iguais aos da origem. Dinheiro em decimal, nunca em float.
 ESQUEMA_VENDAS = pa.schema(
@@ -93,13 +92,18 @@ def gravar_parquet(linhas, esquema, destino):
     os.replace(temporario, destino)
 
 
-def extrair_tabela(tabela, esquema, destino):
+def extrair_tabela(tabela, esquema, destino, desde=None):
     consulta = sql.SQL("SELECT {colunas} FROM origem.{tabela}").format(
         colunas=sql.SQL(", ").join(map(sql.Identifier, esquema.names)),
         tabela=sql.Identifier(tabela),
     )
+    parametros = ()
+    if desde is not None:
+        consulta += sql.SQL(" WHERE atualizado_em >= %s")
+        parametros = (desde,)
+
     with conectar_origem() as conexao:
-        linhas = conexao.execute(consulta).fetchall()
+        linhas = conexao.execute(consulta, parametros).fetchall()
 
     gravar_parquet(linhas, esquema, destino)
     return {"tabela": tabela, "linhas": len(linhas), "arquivo": str(destino)}
@@ -107,7 +111,10 @@ def extrair_tabela(tabela, esquema, destino):
 
 def extrair_vendas(empresa_id, lote):
     return extrair_tabela(
-        f"vendas_empresa_{empresa_id}", ESQUEMA_VENDAS, caminho_vendas(empresa_id, lote)
+        f"vendas_empresa_{empresa_id}",
+        ESQUEMA_VENDAS,
+        caminho_vendas(empresa_id, lote),
+        desde=buscar_inicio(empresa_id, lote),
     )
 
 
@@ -116,11 +123,3 @@ def extrair_cadastros(lote):
         extrair_tabela(nome, esquema, caminho_cadastro(nome, lote))
         for nome, esquema in ESQUEMAS_CADASTROS.items()
     ]
-
-
-if __name__ == "__main__":
-    lote = sys.argv[1]
-    resultados = extrair_cadastros(lote)
-    resultados += [extrair_vendas(empresa_id, lote) for empresa_id in descobrir_empresas()]
-    for r in resultados:
-        print(f"{r['tabela']}: {r['linhas']} linhas")

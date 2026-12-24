@@ -1,10 +1,9 @@
-import sys
 from pathlib import Path
 
 import pyarrow.parquet as pq
 
 from pipeline.conexoes import conectar_destino
-from pipeline.descoberta import descobrir_empresas
+from pipeline.controle import registrar_carga
 from pipeline.extracao import ESQUEMAS_CADASTROS, caminho_cadastro, caminho_vendas
 
 PASTA_SQL = Path(__file__).resolve().parent.parent / "sql"
@@ -68,12 +67,5 @@ def carregar_vendas(empresa_id, lote):
         while cursor.nextset():  # o arquivo tem dois comandos; o último é o da fato_venda
             pass
         gravadas = cursor.rowcount
+        registrar_carga(conexao, lote, empresa_id, lidas, gravadas)
     return {"empresa_id": empresa_id, "lidas": lidas, "gravadas": gravadas}
-
-
-if __name__ == "__main__":
-    lote = sys.argv[1]
-    carregar_dimensoes(lote)
-    for empresa_id in descobrir_empresas():
-        r = carregar_vendas(empresa_id, lote)
-        print(f"empresa {r['empresa_id']}: {r['lidas']} lidas, {r['gravadas']} gravadas")

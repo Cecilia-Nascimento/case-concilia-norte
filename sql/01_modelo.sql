@@ -76,3 +76,16 @@ CREATE INDEX IF NOT EXISTS ix_fato_empresa_data_venda
   ON analitico.fato_venda (empresa_id, data_venda);
 CREATE INDEX IF NOT EXISTS ix_fato_empresa_data_pagamento
   ON analitico.fato_venda (empresa_id, data_prevista_pagamento);
+
+-- Controle das cargas: uma linha por lote e empresa, gravada junto com os dados.
+CREATE SCHEMA IF NOT EXISTS controle;
+
+CREATE TABLE IF NOT EXISTS controle.carga (
+  lote                varchar(15) NOT NULL,             -- AAAAMMDDTHHMMSS
+  empresa_id          integer     NOT NULL,
+  maior_atualizado_em timestamp,                        -- nulo quando o lote veio vazio
+  linhas_lidas        integer     NOT NULL,
+  linhas_gravadas     integer     NOT NULL,
+  carregado_em        timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (lote, empresa_id)
+);
