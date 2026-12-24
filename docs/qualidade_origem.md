@@ -8,6 +8,7 @@ Análise feita após a carga inicial (24.008 linhas), com `origem/perfil_origem.
 | `data_venda` = 1900-01-01 | Empresa 103 | 6 vendas | Usar a data contida na `chave_venda` e marcar como inferida |
 | `data_prevista_pagamento` = 1900-01-01 ou 2999-12-31 | Empresas 101 e 104 | 25 vendas, R$ 5.575,03 líquidos | Data da venda + prazo da modalidade, marcada como inferida |
 | Tabela sem vendas | Empresa 106 | 0 linhas | Não é erro: gera aviso |
+| `bandeira_id` = 6 não existe no cadastro (surgiu no delta) | Empresa 103 | 12 vendas, R$ 2.573,65 brutos | Manter a venda, criar bandeira provisória e gerar aviso |
 
 ## Evidências
 
