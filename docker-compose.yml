@@ -1,0 +1,20 @@
+name: concilia-norte
+
+services:
+  origem:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: concilia
+      POSTGRES_PASSWORD: ${ORIGEM_ADMIN_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./origem:/scripts:ro
+      - origem_dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d concilia"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  origem_dados:
