@@ -115,3 +115,13 @@ CREATE TABLE IF NOT EXISTS controle.checagem (
   executada_em timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (lote, empresa_id, checagem)
 );
+
+-- Fotografia do líquido por mês ao fim de cada lote. Permite comparar uma carga com a outra.
+CREATE TABLE IF NOT EXISTS controle.retrato_mensal (
+  lote           varchar(15)   NOT NULL,
+  empresa_id     integer       NOT NULL,
+  ano_mes        char(7)       NOT NULL,
+  vendas_validas integer       NOT NULL,
+  valor_liquido  numeric(16,2) NOT NULL,
+  PRIMARY KEY (lote, empresa_id, ano_mes)
+);

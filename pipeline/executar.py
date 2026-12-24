@@ -2,7 +2,7 @@
 import argparse
 from datetime import datetime
 
-from pipeline.carga import carregar_dimensoes, carregar_vendas
+from pipeline.carga import carregar_dimensoes, carregar_vendas, preparar_destino
 from pipeline.controle import validar_lote
 from pipeline.descoberta import descobrir_empresas
 from pipeline.extracao import extrair_cadastros, extrair_vendas
@@ -12,6 +12,7 @@ from pipeline.qualidade import checar_empresa
 def executar(lote, referencia):
     validar_lote(lote)
     print(f"lote {lote}, referência {referencia}")
+    preparar_destino()
     extrair_cadastros(lote)
     carregar_dimensoes(lote)
     for empresa_id in descobrir_empresas():

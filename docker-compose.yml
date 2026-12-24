@@ -7,7 +7,7 @@ services:
       POSTGRES_DB: concilia
       POSTGRES_PASSWORD: ${ORIGEM_ADMIN_PASSWORD}
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - ./origem:/scripts:ro
       - origem_dados:/var/lib/postgresql/data
@@ -20,18 +20,78 @@ services:
     image: postgres:16
     environment:
       POSTGRES_DB: analitico
-      POSTGRES_USER: pipeline
+      POSTGRES_USER: ${DESTINO_USER}
       POSTGRES_PASSWORD: ${DESTINO_PASSWORD}
     ports:
-      - "5434:5432"
+      - "127.0.0.1:5434:5432"
     volumes:
       - ./sql:/sql:ro
       - destino_dados:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U pipeline -d analitico"]
+      test: ["CMD-SHELL", "pg_isready -d analitico"]
       interval: 5s
       retries: 10
+
+  # Banco interno do Airflow: guarda execuções, estados e parâmetros.
+  airflow-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: airflow
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: ${AIRFLOW_DB_PASSWORD}
+    volumes:
+      - airflow_dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow -d airflow"]
+      interval: 5s
+      retries: 10
+
+  airflow:
+    image: apache/airflow:3.4.1
+    command: standalone
+    user: "${AIRFLOW_UID:-50000}:0"
+    depends_on:
+      origem:
+        condition: service_healthy
+      destino:
+        condition: service_healthy
+      airflow-db:
+        condition: service_healthy
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${AIRFLOW_DB_PASSWORD}@airflow-db/airflow
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      # Sem tela de login. Aceitável só porque a porta abre apenas nesta máquina.
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+      PYTHONPATH: /opt/airflow/projeto
+      BRUTA_DIR: /opt/airflow/projeto/dados/bruta
+      # Dentro da rede do Docker, o endereço é o nome do serviço e a porta é a interna.
+      ORIGEM_HOST: origem
+      ORIGEM_PORT: "5432"
+      ORIGEM_DB: ${ORIGEM_DB}
+      ORIGEM_USER: ${ORIGEM_USER}
+      ORIGEM_PASSWORD: ${ORIGEM_PASSWORD}
+      DESTINO_HOST: destino
+      DESTINO_PORT: "5432"
+      DESTINO_DB: ${DESTINO_DB}
+      DESTINO_USER: ${DESTINO_USER}
+      DESTINO_PASSWORD: ${DESTINO_PASSWORD}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags:ro
+      - ./logs:/opt/airflow/logs
+      - ./pipeline:/opt/airflow/projeto/pipeline:ro
+      - ./sql:/opt/airflow/projeto/sql:ro
+      - ./dados:/opt/airflow/projeto/dados
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 60s
 
 volumes:
   origem_dados:
   destino_dados:
+  airflow_dados:

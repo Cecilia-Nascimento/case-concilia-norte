@@ -44,3 +44,19 @@ def registrar_carga(conexao, lote, empresa_id, lidas, gravadas):
         """,
         (lote, empresa_id, lidas, gravadas),
     )
+
+
+def fotografar_liquido(conexao, lote, empresa_id):
+    """Repetir o lote mantém a primeira fotografia: ela mostra como o destino estava naquele momento."""
+    conexao.execute(
+        """
+        INSERT INTO controle.retrato_mensal (lote, empresa_id, ano_mes, vendas_validas, valor_liquido)
+        SELECT %s, empresa_id, d.ano_mes, count(*), sum(valor_liquido)
+        FROM analitico.fato_venda f
+        JOIN analitico.dim_data d ON d.data = f.data_venda
+        WHERE f.empresa_id = %s AND f.venda_valida
+        GROUP BY empresa_id, d.ano_mes
+        ON CONFLICT DO NOTHING
+        """,
+        (lote, empresa_id),
+    )

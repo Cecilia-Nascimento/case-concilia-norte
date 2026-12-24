@@ -3,7 +3,7 @@ from pathlib import Path
 import pyarrow.parquet as pq
 
 from pipeline.conexoes import conectar_destino
-from pipeline.controle import registrar_carga
+from pipeline.controle import fotografar_liquido, registrar_carga
 from pipeline.extracao import ESQUEMAS_CADASTROS, caminho_cadastro, caminho_vendas
 
 PASTA_SQL = Path(__file__).resolve().parent.parent / "sql"
@@ -49,6 +49,12 @@ def copiar_parquet(conexao, arquivo, tabela):
     return dados.num_rows
 
 
+def preparar_destino():
+    """Cria o que ainda não existe. Pode rodar em toda execução."""
+    with conectar_destino() as conexao:
+        conexao.execute(ler_sql("01_modelo.sql"))
+
+
 def carregar_dimensoes(lote):
     # O with confirma tudo no fim (commit) ou desfaz tudo se houver erro (rollback).
     with conectar_destino() as conexao:
@@ -68,4 +74,5 @@ def carregar_vendas(empresa_id, lote):
             pass
         gravadas = cursor.rowcount
         registrar_carga(conexao, lote, empresa_id, lidas, gravadas)
+        fotografar_liquido(conexao, lote, empresa_id)
     return {"empresa_id": empresa_id, "lidas": lidas, "gravadas": gravadas}
