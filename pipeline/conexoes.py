@@ -15,3 +15,13 @@ def conectar_origem():
         password=os.environ["ORIGEM_PASSWORD"],
         connect_timeout=10,
     )
+
+def conectar_destino():
+    return psycopg.connect(
+        host=os.environ["DESTINO_HOST"],
+        port=os.environ["DESTINO_PORT"],
+        dbname=os.environ["DESTINO_DB"],
+        user=os.environ["DESTINO_USER"],
+        password=os.environ["DESTINO_PASSWORD"],
+        connect_timeout=10,
+    )
