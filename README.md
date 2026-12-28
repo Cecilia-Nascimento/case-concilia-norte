@@ -178,6 +178,8 @@ Rodam por empresa, depois de cada carga, e ficam registradas em `controle.checag
 docker compose exec destino psql -U pipeline -d analitico -c "DELETE FROM controle.carga WHERE empresa_id = 103;"
 ```
 
+O [guia de operação](docs/operacao.md) mostra o que fazer em cada tipo de falha.
+
 ## Evidências de execução
 
 | Execução | Captura | Checagens | Resultado |
