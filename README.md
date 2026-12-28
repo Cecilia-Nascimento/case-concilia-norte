@@ -117,6 +117,8 @@ preparar_destino → extrair_cadastros → carregar_dimensoes → descobrir_empr
 
 As trilhas são criadas em tempo de execução, uma para cada tabela `vendas_empresa_<id>` encontrada. A empresa 105, que surge no delta, ganhou a própria trilha sem mudança no código.
 
+**As duas camadas do destino:** a bruta fica em arquivos Parquet (`dados/bruta`), como veio da origem; a analítica fica no Postgres, já tratada.
+
 **O modelo:** `fato_venda` tem uma linha por venda (`chave_venda`) e se liga a `dim_empresa`, `dim_loja`, `dim_bandeira`, `dim_modalidade` e `dim_data`. O schema `controle` guarda o histórico de cargas, as checagens e a fotografia do valor líquido por lote.
 
 **Os testes** rodam no GitHub Actions a cada envio. Os 19 unitários cobrem a lógica que não depende de banco. Os 5 de integração criam bancos temporários e executam o case: carga inicial, repetição, delta, falha e recuperação da empresa 103 e um cancelamento perdido de propósito.
@@ -198,6 +200,116 @@ O [guia de operação](docs/operacao.md) mostra o que fazer em cada tipo de falh
 
 **Falha forçada na empresa 103**
 ![Falha na empresa 103](docs/evidencias/04_falha_103.png)
+
+### Saída das checagens nas duas cargas
+
+Todas as reconciliações conferem nas duas cargas. Os avisos são de problemas já tratados: datas corrigidas, bandeira sem cadastro e empresa sem vendas.
+
+<details>
+<summary>Carga inicial</summary>
+
+```
+Lote 20261224T190805
+
+Linhas por empresa
+ empresa_id | linhas_lidas | linhas_gravadas 
+------------+--------------+-----------------
+        101 |         9000 |            9000
+        102 |         4008 |            4000
+        103 |         5000 |            5000
+        104 |         6000 |            6000
+        106 |            0 |               0
+
+Checagens de qualidade
+ empresa_id |       checagem        | situacao |                           detalhe                            
+------------+-----------------------+----------+--------------------------------------------------------------
+        101 | bandeira_sem_cadastro | OK       | 0 venda(s) com bandeira fora do cadastro
+        101 | datas_inferidas       | AVISO    | 18 venda(s) com data corrigida
+        101 | frescor               | OK       | último dado de 2026-09-30 23:59:59, limite de 1 day, 0:00:00
+        101 | reconciliacao         | OK       | 30 dia(s) conferem
+        102 | bandeira_sem_cadastro | OK       | 0 venda(s) com bandeira fora do cadastro
+        102 | datas_inferidas       | OK       | 0 venda(s) com data corrigida
+        102 | frescor               | OK       | último dado de 2026-09-30 23:59:59, limite de 1 day, 0:00:00
+        102 | reconciliacao         | OK       | 30 dia(s) conferem
+        103 | bandeira_sem_cadastro | OK       | 0 venda(s) com bandeira fora do cadastro
+        103 | datas_inferidas       | AVISO    | 6 venda(s) com data corrigida
+        103 | frescor               | OK       | último dado de 2026-09-30 23:52:32, limite de 1 day, 0:00:00
+        103 | reconciliacao         | OK       | 30 dia(s) conferem
+        104 | bandeira_sem_cadastro | OK       | 0 venda(s) com bandeira fora do cadastro
+        104 | datas_inferidas       | AVISO    | 7 venda(s) com data corrigida
+        104 | frescor               | OK       | último dado de 2026-09-30 22:47:02, limite de 1 day, 0:00:00
+        104 | reconciliacao         | OK       | 30 dia(s) conferem
+        106 | bandeira_sem_cadastro | OK       | 0 venda(s) com bandeira fora do cadastro
+        106 | datas_inferidas       | OK       | 0 venda(s) com data corrigida
+        106 | frescor               | AVISO    | empresa sem nenhuma venda
+        106 | reconciliacao         | OK       | 0 dia(s) conferem
+
+Reconciliacao origem x destino, soma de todos os dias
+ empresa_id | dias | dias_ok | qtd_origem | qtd_destino | bruto_origem | bruto_destino 
+------------+------+---------+------------+-------------+--------------+---------------
+        101 |   30 |      30 |       9000 |        9000 |   1361952.09 |    1361952.09
+        102 |   30 |      30 |       4000 |        4000 |    311621.15 |     311621.15
+        103 |   30 |      30 |       5000 |        5000 |    965243.11 |     965243.11
+        104 |   30 |      30 |       6000 |        6000 |   3072801.17 |    3072801.17
+```
+
+</details>
+
+<details>
+<summary>Carga incremental, depois do delta</summary>
+
+```
+Lote 20261224T191741
+
+Linhas por empresa
+ empresa_id | linhas_lidas | linhas_gravadas 
+------------+--------------+-----------------
+        101 |          938 |             679
+        102 |          416 |             298
+        103 |          513 |             358
+        104 |          622 |             438
+        105 |          300 |             300
+        106 |            0 |               0
+
+Checagens de qualidade
+ empresa_id |       checagem        | situacao |                           detalhe                            
+------------+-----------------------+----------+--------------------------------------------------------------
+        101 | bandeira_sem_cadastro | OK       | 0 venda(s) com bandeira fora do cadastro
+        101 | datas_inferidas       | AVISO    | 18 venda(s) com data corrigida
+        101 | frescor               | OK       | último dado de 2026-10-02 23:59:59, limite de 1 day, 0:00:00
+        101 | reconciliacao         | OK       | 32 dia(s) conferem
+        102 | bandeira_sem_cadastro | OK       | 0 venda(s) com bandeira fora do cadastro
+        102 | datas_inferidas       | OK       | 0 venda(s) com data corrigida
+        102 | frescor               | OK       | último dado de 2026-10-02 23:54:28, limite de 1 day, 0:00:00
+        102 | reconciliacao         | OK       | 32 dia(s) conferem
+        103 | bandeira_sem_cadastro | AVISO    | 12 venda(s) com bandeira fora do cadastro
+        103 | datas_inferidas       | AVISO    | 6 venda(s) com data corrigida
+        103 | frescor               | OK       | último dado de 2026-10-02 22:27:45, limite de 1 day, 0:00:00
+        103 | reconciliacao         | OK       | 32 dia(s) conferem
+        104 | bandeira_sem_cadastro | OK       | 0 venda(s) com bandeira fora do cadastro
+        104 | datas_inferidas       | AVISO    | 7 venda(s) com data corrigida
+        104 | frescor               | OK       | último dado de 2026-10-02 23:59:59, limite de 1 day, 0:00:00
+        104 | reconciliacao         | OK       | 32 dia(s) conferem
+        105 | bandeira_sem_cadastro | OK       | 0 venda(s) com bandeira fora do cadastro
+        105 | datas_inferidas       | OK       | 0 venda(s) com data corrigida
+        105 | frescor               | OK       | último dado de 2026-10-02 23:59:59, limite de 1 day, 0:00:00
+        105 | reconciliacao         | OK       | 2 dia(s) conferem
+        106 | bandeira_sem_cadastro | OK       | 0 venda(s) com bandeira fora do cadastro
+        106 | datas_inferidas       | OK       | 0 venda(s) com data corrigida
+        106 | frescor               | AVISO    | empresa sem nenhuma venda
+        106 | reconciliacao         | OK       | 0 dia(s) conferem
+
+Reconciliacao origem x destino, soma de todos os dias
+ empresa_id | dias | dias_ok | qtd_origem | qtd_destino | bruto_origem | bruto_destino 
+------------+------+---------+------------+-------------+--------------+---------------
+        101 |   32 |      32 |       9611 |        9611 |   1454287.58 |    1454287.58
+        102 |   32 |      32 |       4275 |        4275 |    333130.12 |     333130.12
+        103 |   32 |      32 |       5318 |        5318 |   1028132.12 |    1028132.12
+        104 |   32 |      32 |       6379 |        6379 |   3277443.45 |    3277443.45
+        105 |    2 |       2 |        300 |         300 |     13127.61 |      13127.61
+```
+
+</details>
 
 ## Consultas analíticas
 
