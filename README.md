@@ -1,5 +1,7 @@
 # Concilia Norte: pipeline de vendas de cartão
 
+[![testes](https://github.com/Cecilia-Nascimento/case-concilia-norte/actions/workflows/testes.yml/badge.svg)](https://github.com/Cecilia-Nascimento/case-concilia-norte/actions/workflows/testes.yml)
+
 Pipeline que leva as vendas de cartão de um Postgres transacional até um modelo analítico, com carga inicial, carga incremental e checagens de qualidade, orquestrado pelo Apache Airflow. O modelo responde quanto cada empresa vendeu e quanto tem a receber em cada data.
 
 ```mermaid
@@ -83,8 +85,11 @@ docker compose exec origem psql -U postgres -d concilia -f /scripts/origem_falha
 # Resumo da última execução: volumes, checagens e reconciliação
 docker compose exec destino psql -U pipeline -d analitico -f /sql/evidencias_lote.sql
 
-# Testes automatizados (Python 3.11 ou mais novo, com requirements.txt instalado)
+# Testes unitários (Python 3.11 ou mais novo, com requirements.txt instalado)
 python -m pytest -q
+
+# Todos os testes, incluindo o case completo em bancos temporários (com os containers no ar)
+TESTE_INTEGRACAO=1 python -m pytest -q
 
 # Recomeçar do zero: apaga os bancos. Apague também a pasta dados/bruta
 docker compose down -v
@@ -97,7 +102,7 @@ docker compose down -v
 | `dags/` | A DAG: ordem das tarefas, retry e tratamento de falhas |
 | `pipeline/` | A lógica em Python: descoberta, extração, carga, controle e qualidade |
 | `sql/` | Modelo de dados, regras de tratamento e consultas analíticas |
-| `tests/` | Testes da lógica que não depende de banco |
+| `tests/` | Testes unitários e, em `tests/integracao`, o case completo |
 | `origem/` | Scripts recebidos no case e as consultas de perfil da origem |
 | `docs/` | Análise da origem, evidências e resultados |
 
@@ -113,6 +118,8 @@ preparar_destino → extrair_cadastros → carregar_dimensoes → descobrir_empr
 As trilhas são criadas em tempo de execução, uma para cada tabela `vendas_empresa_<id>` encontrada. A empresa 105, que surge no delta, ganhou a própria trilha sem mudança no código.
 
 **O modelo:** `fato_venda` tem uma linha por venda (`chave_venda`) e se liga a `dim_empresa`, `dim_loja`, `dim_bandeira`, `dim_modalidade` e `dim_data`. O schema `controle` guarda o histórico de cargas, as checagens e a fotografia do valor líquido por lote.
+
+**Os testes** rodam no GitHub Actions a cada envio. Os 19 unitários cobrem a lógica que não depende de banco. Os 5 de integração criam bancos temporários e executam o case: carga inicial, repetição, delta, falha e recuperação da empresa 103 e um cancelamento perdido de propósito.
 
 ## Problemas encontrados nos dados
 
@@ -163,7 +170,7 @@ Rodam por empresa, depois de cada carga, e ficam registradas em `controle.checag
 
 - **Falha temporária**, como queda de rede: o Airflow tenta mais 2 vezes, com 30 segundos de intervalo.
 - **Falta de permissão ou erro de qualidade:** falha na hora, sem retry, porque repetir não resolve.
-- **Uma empresa falha:** as demais terminam normalmente, e a execução fica vermelha. A empresa com falha mantém os dados da última carga boa, e o marcador dela não avança. Resolvida a causa, a execução seguinte recupera o que faltou.
+- **Uma empresa falha:** as demais terminam normalmente, e a execução fica vermelha. A empresa com falha mantém os dados da última carga boa, e o marcador dela não avança. Resolvida a causa, a execução seguinte recupera o que faltou. Bloqueando a 103 junto com o delta, a recuperação grava as 358 vendas que ela perdeu, e as outras empresas gravam 0.
 
 **Reprocessar uma empresa do zero:** apague o histórico de cargas dela e acione a DAG. Sem marcador, o pipeline relê tudo e corrige as diferenças.
 
@@ -453,6 +460,5 @@ O fato guarda só a versão mais recente de cada venda. Por isso, cada carga gra
 - **Alertas:** avisar por e-mail ou chat quando uma tarefa falhar, em vez de depender de alguém olhar a tela.
 - **Validar antes de publicar:** reconciliar ainda na staging, para um número errado nem chegar ao fato.
 - **Leitura em blocos:** hoje cada empresa é lida inteira na memória, o que não serviria para milhões de linhas.
-- **Testes de integração:** testar também as regras em SQL, com um Postgres temporário.
 - **Exclusões na origem:** tratar linhas apagadas, que hoje só aparecem como divergência.
 - **Dimensão de loja com histórico (tipo 2)**, se os relatórios precisarem do nome da época.

@@ -1,0 +1,33 @@
+name: testes
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Subir os bancos de origem e destino
+        run: |
+          cp .env.example .env
+          docker compose up -d --wait origem destino
+
+      - name: Rodar testes unitários e o case completo
+        env:
+          TESTE_INTEGRACAO: "1"
+        run: python -m pytest -v
